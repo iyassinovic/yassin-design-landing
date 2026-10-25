@@ -184,7 +184,7 @@ nav {
 
 /* Hero */
 .hero {
-  padding-block: var(--space-48);
+  padding-block: var(--space-24);
   text-align: center;
 }
 
@@ -201,7 +201,7 @@ nav {
 /* Shared section styles */
 
 .services, .work, .contact {
-  padding-block: var(--space-48);
+  padding-block: var(--space-24);
 }
 
 .services h2, .work h2 {
@@ -218,6 +218,9 @@ nav {
 }
 
 @media (min-width: 768px) {
+  .hero, .services, .work, .contact {
+     padding-block: var(--space-48);
+   }
   .services ul {
     grid-template-columns: 2fr 1fr 1fr 1fr;
   }
@@ -260,7 +263,7 @@ footer .container {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-block: var(--space-32);
+  padding-block: var(--space-24);
 }
 
 footer p {
