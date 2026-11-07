@@ -15,6 +15,7 @@ img {
   --color-bg: #ffffff;
   --color-primary: #131A38;
   --color-surface: #F1F1F1;
+  --color-border: #D9D9D9;
 
   --font-body: "Google Sans Flex", sans-serif;
 
@@ -271,16 +272,82 @@ nav {
 
 /* Contact */ 
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 .contact-box {
+  display: grid;
+  background-color: var(--color-primary);
+  padding: var(--space-32);
+  border-radius: var(--radius-card);
+  gap: var(--space-16);
+  align-items: center
+}
+
+@media (min-width: 768px) {
+  .contact-box {
+    grid-template-columns: 1fr 2fr;
+    padding: var(--space-48);
+  }
+}
+
+.contact-info {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-24);
-  background-color: var(--color-primary);
   color: var(--color-bg);
-  text-align: center;
-  padding: var(--space-48);
+  text-align: left;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  background-color: var(--color-bg);
+  padding: var(--space-32);
   border-radius: var(--radius-card);
+}
+
+.contact-form input, .contact-form textarea {
+  appearance: none;
+  -webkit-appearance: none;
+  
+  width: 100%;
+  padding: var(--space-12) var(--space-16);
+  
+  font-family: inherit;
+  font-size: var(--text-sm);
+  color: var(--color-primary);
+  
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+}
+
+.contact-form input:focus, .contact-form textarea:focus {
+  border-color: var(--color-primary);
+}
+
+:focus-visible { 
+  outline: 0px;  
+}
+
+.contact-form textarea {
+  border-radius: var(--radius-card);
+  resize: vertical;
+}
+
+.contact-form button {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
 }
 
 .contact-box p {

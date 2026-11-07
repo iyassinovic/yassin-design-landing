@@ -82,10 +82,25 @@
         </section>
         <section id="contact" class="contact container">
             <div class="contact-box">
-                <h2>Let's build your brand.</h2>
-                <p>Have a project in mind? I'd love to hear about it.</p>
-                <a href="mailto:info@yassindesign.me" class="button button-reverse">info@yassindesign.me</a>
-                <a href="https://www.behance.net/yassindesign-me" target="_blank" class="contact-link">View full portfolio on Behance</a>
+                <div class="contact-info">
+                    <h2>Let's build your brand.</h2>
+                    <p>Have a project in mind? I'd love to hear about it.</p>
+                    <a href="mailto:info@yassindesign.me" class="button button-reverse">info@yassindesign.me</a>
+                    <a href="https://www.behance.net/yassindesign-me" target="_blank" class="contact-link">View full portfolio on Behance</a>
+                </div>
+            <form class="contact-form">
+                <label><span class="visually-hidden">Name</span> 
+                    <input name="name" placeholder="Name" required>
+                </label>
+                <label><span class="visually-hidden">Email</span> 
+                    <input name="email" type="email" placeholder="Business Email" required>
+                </label>
+                <label><span class="visually-hidden">Your Requirements</span> 
+                    <textarea name="message" minlength="10" placeholder="Your Requirements" required></textarea>
+                </label>
+                <button type="submit" class="button">Send Message</button>
+                <p class="form-status" aria-live="polite"></p>
+            </form>
             </div>
         </section>
     </main>
