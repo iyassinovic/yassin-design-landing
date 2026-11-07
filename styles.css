@@ -352,15 +352,15 @@ nav {
   font-family: inherit;
 }
 
+.contact-form button:disabled {
+  cursor: not-allowed;
+}
+
 .contact-form .button-sending {
-  border: none;
-  font-family: inherit;
   opacity: 0.5;
 }
 
 .contact-form .button-error {
-  border: none;
-  font-family: inherit;
   background-color: var(--color-error);
 }
 
