@@ -36,3 +36,32 @@ const navLinks = document.querySelectorAll("nav a");
 for (const navLink of navLinks) {
     navLink.addEventListener("click", closeMenu);
 }
+
+
+const submitForm = document.querySelector("form");
+const formButton = document.querySelector("form .button")
+
+async function formAction(event) {
+    try {
+        event.preventDefault();
+        formButton.classList.add("button-sending");
+        formButton.innerHTML = "Sending ..."
+        const response = await fetch("https://formspree.io/f/xwlljrkb", {
+            method: "POST",
+            body: new FormData(submitForm),
+            headers: { Accept: "application/json" }
+        });
+        if (!response.ok) {
+            throw new Error(`Request failed: ${response.status}`);
+        }
+        formButton.classList.remove("button-sending");
+        formButton.innerHTML = "Done!"
+    }
+    catch (error) {
+        console.error(error)
+        formButton.classList.add("button-error");
+        formButton.innerHTML = "Couldn’t Send"
+    }
+}
+
+submitForm.addEventListener("submit", formAction);

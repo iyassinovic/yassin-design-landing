@@ -16,6 +16,7 @@ img {
   --color-primary: #131A38;
   --color-surface: #F1F1F1;
   --color-border: #D9D9D9;
+  --color-error: #A6192E;
 
   --font-body: "Google Sans Flex", sans-serif;
 
@@ -287,7 +288,7 @@ nav {
   padding: var(--space-32);
   border-radius: var(--radius-card);
   gap: var(--space-16);
-  align-items: center
+  align-items: center;
 }
 
 @media (min-width: 768px) {
@@ -335,8 +336,9 @@ nav {
   border-color: var(--color-primary);
 }
 
-:focus-visible { 
-  outline: 0px;  
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible {
+  outline: none;
 }
 
 .contact-form textarea {
@@ -348,6 +350,18 @@ nav {
   border: none;
   cursor: pointer;
   font-family: inherit;
+}
+
+.contact-form .button-sending {
+  border: none;
+  font-family: inherit;
+  opacity: 0.5;
+}
+
+.contact-form .button-error {
+  border: none;
+  font-family: inherit;
+  background-color: var(--color-error);
 }
 
 .contact-box p {
